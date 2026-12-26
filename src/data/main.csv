@@ -120,7 +120,7 @@ Iran,"<img src=""ug-flag-iran.svg"" />","<img src=""ug-map-iran.png"" />",IR,IR,
 Israel,"<img src=""ug-flag-israel.svg"" />","<img src=""ug-map-israel.png"" />",IL,IL,"UG::Asia, UG::Mediterranean, UG::Middle_East, UG::Sovereign_State"
 Iraq,"<img src=""ug-flag-iraq.svg"" />","<img src=""ug-map-iraq.png"" />",IQ,IQ,"UG::Asia, UG::Middle_East, UG::Sovereign_State"
 South Korea,"<img src=""ug-flag-south_korea.svg"" />","<img src=""ug-map-south_korea.png"" />",KR,KR,"UG::Asia, UG::Sovereign_State"
-North Korea,"<img src=""ug-flag-north_korea.svg"" />","<img src=""ug-map-north_korea.png"" />",KP,KP,"UG::Asia, UG::Sovereign_State"
+North Korea,"<img src=""ug-flag-north_korea-2026.svg"" />","<img src=""ug-map-north_korea.png"" />",KP,KP,"UG::Asia, UG::Sovereign_State"
 Jordan,"<img src=""ug-flag-jordan.svg"" />","<img src=""ug-map-jordan.png"" />",JO,JO,"UG::Asia, UG::Middle_East, UG::Sovereign_State"
 Japan,"<img src=""ug-flag-japan.svg"" />","<img src=""ug-map-japan.png"" />",JP,JP,"UG::Asia, UG::Sovereign_State"
 Lebanon,"<img src=""ug-flag-lebanon.svg"" />","<img src=""ug-map-lebanon.png"" />",LB,LB,"UG::Asia, UG::Mediterranean, UG::Middle_East, UG::Sovereign_State"
@@ -186,7 +186,7 @@ Belize,"<img src=""ug-flag-belize.svg"" />","<img src=""ug-map-belize.png"" />",
 Costa Rica,"<img src=""ug-flag-costa_rica-blur.svg"" /><img src=""ug-flag-costa_rica.svg"" />","<img src=""ug-map-costa_rica.png"" />",CR,CR,"UG::North_America, UG::Sovereign_State"
 El Salvador,"<img src=""ug-flag-el_salvador-blur.svg"" /><img src=""ug-flag-el_salvador.svg"" />","<img src=""ug-map-el_salvador.png"" />",SV,SV,"UG::North_America, UG::Sovereign_State"
 Guatemala,"<img src=""ug-flag-guatemala.svg"" />","<img src=""ug-map-guatemala.png"" />",GT,GT,"UG::North_America, UG::Sovereign_State"
-Honduras,"<img src=""ug-flag-honduras.svg"" />","<img src=""ug-map-honduras.png"" />",HN,HN,"UG::North_America, UG::Sovereign_State"
+Honduras,"<img src=""ug-flag-honduras-2026.svg"" />","<img src=""ug-map-honduras.png"" />",HN,HN,"UG::North_America, UG::Sovereign_State"
 Nicaragua,"<img src=""ug-flag-nicaragua-blur.svg"" /><img src=""ug-flag-nicaragua.svg"" />","<img src=""ug-map-nicaragua.png"" />",NI,NI,"UG::North_America, UG::Sovereign_State"
 Panama,"<img src=""ug-flag-panama.svg"" />","<img src=""ug-map-panama.png"" />",PA,PA,"UG::North_America, UG::Sovereign_State"
 Antigua and Barbuda,"<img src=""ug-flag-antigua_and_barbuda.svg"" />","<img src=""ug-map-antigua_and_barbuda.png"" />",AG,AG,"UG::Caribbean, UG::North_America, UG::Sovereign_State"
@@ -220,7 +220,7 @@ Kiribati,"<img src=""ug-flag-kiribati.svg"" />","<img src=""ug-map-kiribati.png"
 Macau,"<img src=""ug-flag-macau.svg"" />","<img src=""ug-map-macau.png"" />",,MO,UG::Asia
 Madeira,,"<img src=""ug-map-madeira.png"" />",,,UG::Europe
 Marshall Islands,"<img src=""ug-flag-marshall_islands.svg"" />","<img src=""ug-map-marshall_islands.png"" />",,MH,"UG::Oceania, UG::Sovereign_State"
-Nauru,"<img src=""ug-flag-nauru.svg"" />","<img src=""ug-map-nauru.png"" />",,NR,"UG::Oceania, UG::Sovereign_State"
+Naoero,"<img src=""ug-flag-nauru.svg"" />","<img src=""ug-map-nauru.png"" />",,NR,"UG::Oceania, UG::Sovereign_State"
 New Caledonia,"<img src=""ug-flag-new_caledonia.svg"" />","<img src=""ug-map-new_caledonia.png"" />",NC,NC,UG::Oceania
 Niue,"<img src=""ug-flag-niue.svg"" />","<img src=""ug-map-niue.png"" />",,NU,"UG::Oceania, UG::Sovereign_State"
 Northern Cyprus,"<img src=""ug-flag-northern_cyprus.svg"" />","<img src=""ug-map-northern_cyprus.png"" />",,,"UG::Asia, UG::Mediterranean, UG::Middle_East, UG::Sovereign_State"

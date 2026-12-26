@@ -21,14 +21,14 @@ QA = ROOT / "build" / "qa"
 PACKAGES = ROOT / "build" / "releases"
 
 
-def import_package(c, path, scheduling=False):
+def import_package(c, path, scheduling=False, *, if_newer=False):
     result = c.import_anki_package(
         ImportAnkiPackageRequest(
             package_path=str(path.resolve()),
             options=ImportAnkiPackageOptions(
                 merge_notetypes=True,
-                update_notes=1,
-                update_notetypes=1,
+                update_notes=0 if if_newer else 1,
+                update_notetypes=0 if if_newer else 1,
                 with_scheduling=scheduling,
                 with_deck_configs=False,
             ),
@@ -139,16 +139,66 @@ def render_cards(c, language):
 def verify_previous_release(directory):
     """Update the actual prior public packages after a real review event."""
     results = {}
+    previous_version = (
+        "2026.10.27" if any(directory.glob("Ultimate_Geography_2026.10.27_*.zip")) else "2026.10.25"
+    )
     with (ROOT / "doc/flag-corrections.csv").open(encoding="utf-8", newline="") as f:
         corrections = {r["country"]: set(r["fields"].split("|")) for r in csv.DictReader(f)}
+    added_countries = {country for country, fields in corrections.items() if "Flag" in fields}
+    if previous_version == "2026.10.27":
+        corrections = {}
+        added_countries = set()
+    for country, fields in {
+        "Naoero": {
+            "Country",
+            "Country info",
+            "Country_Pronunciation",
+            "Capital",
+            "Capital info",
+            "Capital_Pronunciation",
+        },
+        "Curaçao": {"Flag similarity"},
+        "North Korea": {"Flag", "Flag_Note"},
+        "Honduras": {"Flag"},
+        "French Guiana": {"Country info", "Map_Note"},
+        "Martinique": {"Country info", "Map_Note"},
+        "Wallis and Futuna": {"Country info", "Map_Note"},
+        "French Polynesia": {"Country info"},
+        "Saint Martin": {"Country info"},
+        "Switzerland": {"Capital info"},
+        "Bolivia": {"Capital info"},
+        "Palestine": {"Capital info"},
+        "Egypt": {"Capital info"},
+        "Sahrawi Arab Democratic Republic": {"Capital info"},
+    }.items():
+        corrections.setdefault(country, set()).update(fields)
     with (ROOT / "src/data/guid.csv").open(encoding="utf-8", newline="") as f:
         guids = list(csv.DictReader(f))
+    with (ROOT / "doc/pronunciation-coverage.csv").open(encoding="utf-8", newline="") as f:
+        readings = list(csv.DictReader(f))
     for language in LANGUAGES:
-        archive = directory / f"Ultimate_Geography_2026.10.25_{language}.zip"
+        allowed_fields = {country: fields.copy() for country, fields in corrections.items()}
+        archive = directory / f"Ultimate_Geography_{previous_version}_{language}.zip"
         with tempfile.TemporaryDirectory(prefix="ug-previous-release-") as tmp:
             previous = Path(tmp) / "previous.apkg"
             with ZipFile(archive) as z:
                 previous.write_bytes(z.read(archive.with_suffix(".apkg").name))
+                if previous_version == "2026.10.27":
+                    old_audit = z.read("doc/pronunciation-coverage.csv").decode("utf-8")
+                    old_hints = {
+                        (r["country"], r["field"], r["name"]): r["hint"]
+                        for r in csv.DictReader(old_audit.splitlines())
+                        if r["language"] == language
+                    }
+                    for r in readings:
+                        key = (r["country"], r["field"], r["name"])
+                        if (
+                            r["language"] == language
+                            and key in old_hints
+                            and old_hints[key] != r["hint"]
+                        ):
+                            field = r["field"].capitalize() + "_Pronunciation"
+                            allowed_fields.setdefault(r["country"], set()).add(field)
             c = Collection(str(Path(tmp) / "collection.anki2"))
             try:
                 import_package(c, previous)
@@ -163,22 +213,24 @@ def verify_previous_release(directory):
                 before = snapshot(c)
                 countries = {r[field_column("guid", language)]: r["country"] for r in guids}
                 added_flags = {
-                    guid
-                    for guid, country in countries.items()
-                    if "Flag" in corrections.get(country, set())
+                    guid for guid, country in countries.items() if country in added_countries
                 }
                 old_ids = {r[0] for r in before["cards"]}
                 updated = None
                 package = PACKAGES / f"Ultimate_Geography_{RELEASE}_{language}.apkg"
                 for _ in range(2):
-                    import_package(c, package)
+                    import_package(c, package, if_newer=True)
                     after = snapshot(c)
                     assert [r for r in after["cards"] if r[0] in old_ids] == before["cards"], (
                         language
                     )
                     assert after["revlog"] == before["revlog"], language
                     added = [r for r in after["cards"] if r[0] not in old_ids]
-                    assert len(added) == len(added_flags) == 14, language
+                    assert (
+                        len(added)
+                        == len(added_flags)
+                        == (14 if previous_version == "2026.10.25" else 0)
+                    ), language
                     assert {c.get_note(r[1]).guid for r in added} == added_flags, language
                     assert all(r[2] == 2 and r[3] == 0 and r[8] == 0 for r in added), language
                     if updated is not None:
@@ -188,7 +240,7 @@ def verify_previous_release(directory):
                     verify_content(c, language)
                     for nid in c.find_notes(""):
                         note = c.get_note(nid)
-                        allowed = corrections.get(countries[note.guid], set())
+                        allowed = allowed_fields.get(countries[note.guid], set())
                         for field, old, new in zip(note.keys(), original[note.guid], note.fields):
                             assert old == new or field in allowed, (language, note.guid, field)
                 results[language] = {"notes": 323, "cards": CARD_COUNT, "history_preserved": True}
@@ -351,6 +403,8 @@ def verify(reference=None, previous_release=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--reference", type=Path)
-    p.add_argument("--previous-release", type=Path, help="Directory with the 2026.10.25 ZIPs")
+    p.add_argument(
+        "--previous-release", type=Path, help="Directory with the 2026.10.27 or 2026.10.25 ZIPs"
+    )
     args = p.parse_args()
     verify(args.reference, args.previous_release)

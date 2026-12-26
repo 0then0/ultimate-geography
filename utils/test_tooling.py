@@ -89,6 +89,21 @@ class ToolingTests(unittest.TestCase):
             with self.subTest(defect=defect), self.assertRaises(AssertionError):
                 verify_pronunciations(ROOT / "src/data", sources=changed)
 
+    def test_russian_stress_per_component(self):
+        from verify_sources import verify_russian_stress
+
+        verify_russian_stress("Балканский полуостров", "Балка́нский по̀луо́стров")
+        verify_russian_stress("Улан-Батор", "Ула́н-Ба́тор")
+        for name, hint in [
+            ("Джибути", "Джибу́ти́"),
+            ("Малаккский пролив", "Мала́ккский пролив"),
+            ("Банджул", "Банжу́л"),
+            ("Кишинёв", "Ки́шинёв"),
+            ("Каракас", "Кар́акас"),
+        ]:
+            with self.subTest(name=name), self.assertRaises(AssertionError):
+                verify_russian_stress(name, hint)
+
     def test_pronunciation_control_words(self):
         with (ROOT / "src/data/country_pronunciation.csv").open(encoding="utf-8", newline="") as f:
             countries = {r["country"]: r for r in csv.DictReader(f)}
@@ -178,6 +193,11 @@ class ToolingTests(unittest.TestCase):
         }
         with (ROOT / "src/data/guid.csv").open(encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))
+        # Compare the renamed country against its original identity in the frozen hashes.
+        renamed = [row for row in rows if row["country"] == "Naoero"]
+        self.assertEqual(len(renamed), 1)
+        self.assertNotIn("Nauru", {row["country"] for row in rows})
+        renamed[0]["country"] = "Nauru"
         for language, digest in expected.items():
             column = "guid" if language == "EN" else "guid:" + language.lower()
             actual = hashlib.sha256(

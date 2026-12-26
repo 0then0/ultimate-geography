@@ -7,7 +7,7 @@ They do not generate cards or change note GUIDs. Editable hints live in
 Builds work offline and never call a dictionary or speech service.
 
 Russian hints use an acute accent after the stressed vowel; `ё` already indicates
-stress. English, German, Spanish and Brazilian Portuguese use IPA where sourced.
+stress. A grave accent indicates secondary stress. English, German, Spanish and Brazilian Portuguese use IPA where sourced.
 Portuguese dictionary stress classifications can instead supply a syllabic guide
 with the tonic syllable in capitals; this does not infer regional vowel quality. `ˈ` comes
 **before** the syllable with primary stress, `ˌ` before secondary stress.
@@ -20,6 +20,25 @@ Katakana already spells out a reading, including long vowels and small kana.
 Questions show only pronunciation of the name already visible. Flag and map
 questions never disclose the answer's name or pronunciation. Answer-side hints
 and explanations remain visible without expanding a control.
+
+## December 2026 review
+
+For Russian, the review used the [Russian Academy of Sciences' Akademos](https://orfo.ruslang.ru/)
+including accented base names in adjective entries, the geographical entries
+in [Ударения](https://govorit.moscow/) and [Lingvo Live](https://www.lingvolive.com/ru-ru/translate/en-ru/Banjul).
+The deck shows one reading per name. For example, Akademos supports Эдинбу́рг
+and Вашингто́н. Where dictionaries record alternatives, the chosen forms
+include Само́а, Бе́лфаст and Шри́-Ланка́. The Nauruan reading of Naoero
+is explicitly labelled because the review did not establish Russian stress.
+
+English stress was checked against Cambridge Dictionary and German against
+Duden, including [Südkorea](https://www.duden.de/rechtschreibung/Suedkorea),
+where two stressed components are intentional. The Spanish reading of
+[Reikiavik](https://temporalweb.asale.org/dpd/Reikiavik) follows RAE/ASALE.
+French Åland keeps the dictionary sounds without a lexical stress mark.
+The Brazilian Portuguese card for Bali uses the IPA stress sign in its
+labelled Indonesian reading. Japanese 平壌 uses ピョンヤン as in the
+[Japanese foreign ministry country list](https://www.mofa.go.jp/mofaj/kids/ichiran/basic.html?area=north-america).
 
 ## Sources, coverage and attribution
 
@@ -47,12 +66,12 @@ image licenses remain applicable to their respective material.
 languages, including ordinary names and each component of multi-capital fields.
 All 534 previously unresolved decisions are now recorded. Each row includes its
 status, displayed hint, reasoning, evidence, rule (for exemptions) and reading
-language. There are **3,279 name readings** in **3,262 nonempty fields**. The
-remaining **536 rows** are explained exemptions: 423 kana spellings, four Russian
-monosyllables, 91 reviewed Spanish/Portuguese orthographic cases and 18 ordinary
+language. There are **3,280 name readings** in **3,263 nonempty fields**. The
+remaining **535 rows** are explained exemptions: 423 kana spellings, four Russian
+monosyllables, 90 reviewed Spanish/Portuguese orthographic cases and 18 ordinary
 vocabulary cases with linked dictionary readings. No row remains `unverified`.
 
-The audit includes 118 local-name readings and 94 additional explicitly labelled
+The audit includes 118 local-name readings and 100 additional explicitly labelled
 source-language variants. Another 38 Portuguese syllabic stress guides label the
 source language without asserting Brazilian vowel quality. A foreign-language
 reading is not a claim about how speakers of the deck language pronounce that

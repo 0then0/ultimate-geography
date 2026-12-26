@@ -32,7 +32,7 @@ and [dated primary sources](doc/content-sources.csv) for deliberate differences.
 English, Spanish, German and French retain their established upstream names and
 note GUIDs. Japanese and Brazilian Portuguese have separate identities; upstream
 European Portuguese (`PT`) remains available as a separate legacy variant.
-[Release 2026.10.27](https://github.com/0then0/ultimate-geography/releases/tag/v2026.10.27)
+[Release 2026.12.26](https://github.com/0then0/ultimate-geography/releases/tag/v2026.12.26)
 contains all seven languages; the earlier 2026.10.20 release contains RU/EN only.
 See [CHANGELOG.md](CHANGELOG.md).
 
@@ -49,7 +49,7 @@ stretching into the remaining desktop space.
 See [pronunciation rules and attribution](doc/PRONUNCIATION.md), the per-entry
 [source register](doc/pronunciation-sources.csv) and the full
 [coverage audit](doc/pronunciation-coverage.csv). All **3,815 individual names** have a sourced reading or a documented,
-rule-backed exemption. There are **3,262 nonempty hint fields**; the audit
+rule-backed exemption. There are **3,263 nonempty hint fields**; the audit
 distinguishes target-language readings from explicitly labelled foreign variants. The source CSVs and audit registers accompany the release ZIPs.
 
 ## Flag coverage
@@ -146,11 +146,11 @@ For the reference upgrade/history regression test, pass
 package tests without the private reference file. `uv sync --locked --group export`
 installs the build, lint and export dependencies together in advance.
 
-Outputs: `build/releases/Ultimate_Geography_2026.10.27_<LANG>.apkg` for
+Outputs: `build/releases/Ultimate_Geography_2026.12.26_<LANG>.apkg` for
 `RU`, `EN`, `ES`, `DE`, `FR`, `JA` and `PT-BR`, corresponding
 ZIPs with licenses and attribution, and JSON manifests with package and semantic
 content hashes. `SOURCE_DATE_EPOCH` sets the source modification date for a new
-release (default: 2026-10-27 UTC); advance it when publishing changed content.
+release (default: 2026-12-26 UTC); advance it when publishing changed content.
 Anki assigns fresh internal database IDs and ZIP metadata during export, so APKG
 bytes may differ between builds. GUIDs, fields, templates and semantic hashes are
 reproducible. The reference APKG is needed only for the optional comparison audit,

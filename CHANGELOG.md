@@ -4,6 +4,21 @@ This changelog records changes to this independent Ultimate Geography fork.
 Dates use `YYYY-MM-DD`. Unreleased work is not part of a published package until
 it appears in a tagged GitHub release.
 
+## 2026.12.26 (2026-12-26)
+
+- Update Nauru to Naoero, retain the previous name in explanations and keep
+  Japanese ナウル. Use Yaren in Brazilian Portuguese and label source readings.
+- Update the North Korean flag proportions and use the dark blue Honduran flag.
+  New filenames prevent collisions with images from earlier imports.
+- Clarify French overseas administrative arrangements and correct German
+  capital terminology. Remove a redundant English alias for Laayoune.
+- Revise 47 pronunciation fields across the seven decks compared with the
+  first December build. Separate Russian stress variants, complete compound
+  names, correct IPA and use the modern Japanese reading for Pyongyang.
+- Check Russian spelling and stress per component and verify upgrades from
+  the October release with the updated pronunciation records.
+- Keep the seven deck names, note GUIDs, models and all 996 cards per language.
+
 ## 2026.10.27 (2026-10-27)
 
 - Add 14 territorial flags, retaining all 323 note GUIDs and existing cards;

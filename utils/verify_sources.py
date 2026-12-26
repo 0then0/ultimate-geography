@@ -29,6 +29,19 @@ def pronunciation_names(value):
     ]
 
 
+def verify_russian_stress(name, hint):
+    # Each part may carry its own stress. A grave accent marks secondary stress.
+    plain = hint.lower().replace("\u0301", "").replace("\u0300", "")
+    assert plain.replace("ё", "е") == name.lower().replace("ё", "е"), (name, hint)
+    for word in re.split(r"[-\s—]+", hint.lower()):
+        vowels = re.findall("[аеёиоуыэюя]", word)
+        primary = word.count("ё") + word.count("\u0301")
+        secondary = word.count("\u0300")
+        assert not re.search(r"(?<![аеиоуыэюя])[\u0300\u0301]", word), (name, word)
+        assert primary <= 1 and secondary <= 1, (name, word)
+        assert len(vowels) <= 1 or primary or secondary, (name, word)
+
+
 def verify_pronunciations(data, *, sources=None, coverage=None, rules=None):
     sources = read_csv(ROOT / "doc/pronunciation-sources.csv") if sources is None else sources
     coverage = read_csv(ROOT / "doc/pronunciation-coverage.csv") if coverage is None else coverage
@@ -55,13 +68,16 @@ def verify_pronunciations(data, *, sources=None, coverage=None, rules=None):
         for row in read_csv(data / f"{field}.csv"):
             for language in LANGUAGES:
                 key = (row["country"], field, language)
-                for name in pronunciation_names(row[field_column(field, language)]):
+                names = pronunciation_names(row[field_column(field, language)])
+                for name in names:
                     name_key = (*key, name)
                     expected.add(name_key)
                     assert name_key in audit, f"Missing pronunciation audit: {name_key}"
                     record = audit[name_key]
                     assert record["status"] in statuses, f"Unreviewed pronunciation: {name_key}"
                     assert record["reason"] and record["evidence"].startswith("https://"), name_key
+                    if language == "RU" and record["reading_language"] == "ru" and record["hint"]:
+                        verify_russian_stress(name, record["hint"])
                     if not record["hint"]:
                         rule = rule_index.get(record["rule"])
                         assert rule and language in rule["language"].split(), name_key
@@ -83,8 +99,15 @@ def verify_pronunciations(data, *, sources=None, coverage=None, rules=None):
                                 and len(re.findall("[аеёиоуыэюяАЕЁИОУЫЭЮЯ]", name)) == 1
                             ), name_key
                 value = hints[row["country"]][field_column(field + " pronunciation", language)]
-                for name in pronunciation_names(row[field_column(field, language)]):
-                    assert audit[(*key, name)]["hint"] in value, (*key, name)
+                for name in names:
+                    hint = audit[(*key, name)]["hint"]
+                    if language == "RU":
+                        if len(names) == 1:
+                            assert value == hint, (*key, name)
+                        else:
+                            assert f"{name}: {hint}" in value.split("; "), (*key, name)
+                    else:
+                        assert hint in value, (*key, name)
                 cited = [r for r in sources if (r["country"], r["field"], r["language"]) == key]
                 assert bool(value) == bool(cited), f"Unattributed pronunciation: {key}"
                 for source in cited:

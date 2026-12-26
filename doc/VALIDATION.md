@@ -1,5 +1,27 @@
 # Validation record
 
+## 2026-12-26 release candidate
+
+All seven standard APKGs retain the exact deck and model names, model IDs,
+323 note GUIDs, 996 cards and 564 referenced media files per language.
+Source checks, 12 tooling tests and Ruff passed. The pronunciation audit
+covers 3,815 names with 3,280 readings and 535 documented exemptions.
+
+The seven 2026.10.27 ZIPs and embedded APKGs matched the published SHA-256
+checksums. Run `python utils/verify_release.py --previous-release build/qa/previous`
+with those ZIPs to repeat the migration check. Anki 26.9.3 imported each
+update twice with the if-newer setting after one scheduled review. Card IDs,
+scheduling and review history were preserved. All fields and media matched
+the build. Both installation orders yielded 2,261 notes and 6,972 cards.
+These checks use disposable collections and do not test AnkiWeb publication.
+
+The revised build uses 19:45 UTC as its source timestamp. Compared with
+the first December build, only pronunciation fields changed (RU 32, DE 7,
+EN 4 and one each in ES, FR, JA and PT-BR). Two if-newer imports over that
+build preserved all seven deck names, GUID sets, card IDs, scheduling and
+review logs. The Russian validator checks the complete displayed readings
+against the audit, including individual names in multi-capital fields.
+
 ## 2026-10-27: territorial flags and description corrections
 
 This later local revision supersedes the earlier 982-card/550-media counts below.
