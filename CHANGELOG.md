@@ -4,6 +4,11 @@ This changelog records changes to this independent Ultimate Geography fork.
 Dates use `YYYY-MM-DD`. Unreleased work is not part of a published package until
 it appears in a tagged GitHub release.
 
+## Unreleased
+
+- Add a combined AnkiWeb export and update tests for both distribution channels.
+- Simplify installation instructions and refresh the project icon.
+
 ## 2026.12.26 (2026-12-26)
 
 - Update Nauru to Naoero, retain the previous name in explanations and keep

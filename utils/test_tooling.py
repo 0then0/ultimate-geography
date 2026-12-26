@@ -282,6 +282,81 @@ class ToolingTests(unittest.TestCase):
             self.assertIn("Different reference APKG", result.stderr)
             self.assertNotIn("UnicodeDecodeError", result.stderr)
 
+    def test_if_newer_updates_without_merging_note_types(self):
+        from anki.collection import Collection
+        from anki.scheduler_pb2 import CardAnswer
+        from locales import RELEASE
+        from verify_release import import_package, snapshot, verify_content
+
+        # Published identities must remain independent of future exporter changes.
+        public = dict(
+            zip(("EN", "ES", "DE", "FR", "JA", "PT-BR"), range(1600000000001, 1600000000007))
+        )
+        public["RU"] = 1574587964637
+        parent = "Ultimate Geography: Countries, Capitals, Flags & Maps::"
+        for web in (False, True):
+            ids = public | {"EN": 1793173797803, "RU": 1793173976717} if web else public
+            with self.subTest(ankiweb=web), tempfile.TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                if web:
+                    self.assert_success(
+                        self.run_python(
+                            ROOT / "utils/export_apkg.py", "--ankiweb", "--output", folder
+                        )
+                    )
+                    packages = [folder / f"Ultimate_Geography_{RELEASE}_AnkiWeb.apkg"]
+                else:
+                    packages = [
+                        ROOT / f"build/releases/Ultimate_Geography_{RELEASE}_{lang}.apkg"
+                        for lang in LANGUAGES
+                    ]
+                c = Collection(str(folder / "collection.anki2"))
+                try:
+
+                    def install():
+                        for path in packages:
+                            import_package(c, path, if_newer=True, merge=False)
+
+                    install()
+                    self.assertEqual(c.note_count(), 2261)
+                    self.assertEqual(c.card_count(), 6972)
+                    self.assertFalse(c.media.check().missing)
+                    self.assertEqual(len(c.decks.all_config()), 1)
+                    for lang, mid in ids.items():
+                        name = f"Ultimate Geography [{lang}]"
+                        self.assertEqual(
+                            c.models.get(mid)["name"], name + ("+" if mid != public[lang] else "")
+                        )
+                        did = c.decks.id_for_name((parent if web else "") + name)
+                        self.assertEqual(
+                            c.db.scalar(
+                                "select count(*) from cards join notes on notes.id=cards.nid where did=? and mid=?",
+                                did,
+                                mid,
+                            ),
+                            996,
+                        )
+                        c.decks.select(did)
+                        queued = c.sched.get_queued_cards().cards[0]
+                        card = c.get_card(queued.card.id)
+                        card.start_timer()
+                        c.sched.answer_card(
+                            c.sched.build_answer(
+                                card=card, states=queued.states, rating=CardAnswer.GOOD
+                            )
+                        )
+                    before = snapshot(c)
+                    # Simulate an older release with stale text in every language.
+                    c.db.execute("update notes set mod=1, flds=flds||' stale'")
+                    install()
+                    for lang in LANGUAGES:
+                        verify_content(c, lang)
+                    install()
+                    self.assertEqual(c.note_count(), 2261)
+                    self.assertEqual(snapshot(c), before)
+                finally:
+                    c.close()
+
     def test_release_imports_and_utf8_reports_with_non_utf8_locale(self):
         with tempfile.TemporaryDirectory(prefix="ug-release-test-") as tmp:
             qa = Path(tmp) / "qa"

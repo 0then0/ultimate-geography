@@ -1,44 +1,12 @@
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="160"
-  height="160"
-  viewBox="0 0 160 160"
-  role="img"
-  aria-labelledby="title desc"
->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
   <title id="title">Ultimate Geography</title>
-  <desc id="desc">Study cards with a globe, a capital marker and a flag.</desc>
-  <rect x="31" y="19" width="108" height="128" rx="15" fill="#dce7ee" transform="rotate(7 85 83)" />
-  <rect
-    x="17"
-    y="12"
-    width="112"
-    height="132"
-    rx="15"
-    fill="#fff"
-    stroke="#23465a"
-    stroke-width="4"
-  />
-  <circle cx="73" cy="72" r="38" fill="#eaf4f6" stroke="#23465a" stroke-width="3" />
-  <ellipse cx="73" cy="72" rx="18" ry="38" fill="none" stroke="#57939a" stroke-width="2" />
-  <path d="M35 72h76M41 52h64M41 92h64" fill="none" stroke="#57939a" stroke-width="2" />
-  <path
-    d="M94 40a11 11 0 0 0-11 11c0 8 11 24 11 24s11-16 11-24a11 11 0 0 0-11-11Z"
-    fill="#b82f39"
-    stroke="#fff"
-    stroke-width="2"
-  />
-  <circle cx="94" cy="51" r="4" fill="#fff" />
-  <rect
-    x="42"
-    y="115"
-    width="22"
-    height="14"
-    rx="0.5"
-    fill="#b82f39"
-    stroke="#23465a"
-    stroke-width="2.5"
-  />
-  <path d="M42 114v21" stroke="#23465a" stroke-width="2.5" stroke-linecap="round" />
-  <path d="M80 119h25m-25 11h18" stroke="#23465a" stroke-width="3" stroke-linecap="round" />
+  <rect x="29" y="13" width="84" height="104" rx="14" fill="#13b6a2" transform="rotate(10 71 65)"/>
+  <rect x="10" y="8" width="88" height="108" rx="15" fill="#123653" stroke="#f4faf9" stroke-width="3"/>
+  <g fill="none" stroke="#f4faf9" stroke-width="4">
+    <circle cx="54" cy="62" r="31"/>
+    <ellipse cx="54" cy="62" rx="14" ry="31"/>
+    <path d="M23 62h62M28 45q26 8 52 0M28 79q26-8 52 0"/>
+  </g>
+  <path d="M77 69C72 62 57 48 57 35a20 20 0 1 1 40 0c0 13-15 27-20 34Z" fill="#ffb347" stroke="#123653" stroke-width="4"/>
+  <circle cx="77" cy="35" r="7" fill="#123653"/>
 </svg>

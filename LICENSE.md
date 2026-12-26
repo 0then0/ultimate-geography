@@ -1,6 +1,9 @@
 # License
 
-This deck, __excluding all images in the `media` folder__, is released into the public domain as explained below:
+The original deck content, code, templates and project icon are released under
+the Unlicense below. The [pronunciation datasets](doc/PRONUNCIATION.md) use
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+See [image credits](media-attribution.csv) and the separate notices below.
 
 ---
 
@@ -33,7 +36,7 @@ For more information, please refer to <http://unlicense.org>
 
 ## Images
 
-The sources and licenses of the flags (`ug-flag-...`) and maps (`ug-map-...`) in the `media` folder are listed in `sources.csv`. The following licenses are referenced in the _License_ column:
+The sources and licenses of the flags (`ug-flag-...`) and maps (`ug-map-...`) in the `src/media` folder are listed in `sources.csv`. The following licenses are referenced in the _License_ column:
 
 - [CC BY-SA 1.0](https://creativecommons.org/licenses/by-sa/1.0/)
 - [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)

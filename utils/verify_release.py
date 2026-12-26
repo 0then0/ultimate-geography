@@ -21,12 +21,12 @@ QA = ROOT / "build" / "qa"
 PACKAGES = ROOT / "build" / "releases"
 
 
-def import_package(c, path, scheduling=False, *, if_newer=False):
+def import_package(c, path, scheduling=False, *, if_newer=False, merge=True):
     result = c.import_anki_package(
         ImportAnkiPackageRequest(
             package_path=str(path.resolve()),
             options=ImportAnkiPackageOptions(
-                merge_notetypes=True,
+                merge_notetypes=merge,
                 update_notes=0 if if_newer else 1,
                 update_notetypes=0 if if_newer else 1,
                 with_scheduling=scheduling,
